@@ -86,7 +86,9 @@ ax.set_xticks(range(len(korelasyon)), korelasyon.columns, rotation=45, ha="right
 ax.set_yticks(range(len(korelasyon)), korelasyon.columns)
 for i in range(len(korelasyon)):
     for j in range(len(korelasyon)):
-        ax.text(j, i, f"{korelasyon.iloc[i, j]:.2f}", ha="center", va="center", fontsize=8)
+        deger = korelasyon.iloc[i, j]
+        renk = "white" if abs(deger) > 0.6 else "black"  # koyu hücrede okunur olsun
+        ax.text(j, i, f"{deger:.2f}", ha="center", va="center", fontsize=8, color=renk)
 fig.colorbar(im, ax=ax)
 ax.set_title("Korelasyon Matrisi")
 fig.tight_layout()
@@ -238,4 +240,4 @@ ozet = pd.DataFrame(
     }
 ).T
 print(ozet.round(4).to_string())
-print(f"\nGrafikler kaydedildi: {CIKTI}")
+print(f"\nGrafikler kaydedildi: {CIKTI.relative_to(KLASOR)}/")

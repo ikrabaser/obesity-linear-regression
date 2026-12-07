@@ -96,4 +96,4 @@ Model 1: BMI ~ Weight     0.7350  2.3559  3.1368
 Model 2: Çoklu regresyon  0.9815  0.5099  0.8291
 Model 3: Log dönüşümlü    1.0000  0.0000  0.0000
 
-Grafikler kaydedildi: /home/claude/obezite/grafikler
+Grafikler kaydedildi: grafikler/
