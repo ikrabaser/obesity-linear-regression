@@ -4,16 +4,6 @@
 
 **BMI tahmini: basit, çoklu ve log dönüşümlü lineer regresyon. Normal denklemle sıfırdan çözüm ve sklearn karşılaştırması.**
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)
-
-![Veri](https://img.shields.io/badge/veri-1000_×_7-blue)
-![Test R²](https://img.shields.io/badge/çoklu_model_R²-0.9815-brightgreen)
-![CV R²](https://img.shields.io/badge/5--katlı_CV_R²-0.983_±_0.004-brightgreen)
-
 </div>
 
 <table align="center">
