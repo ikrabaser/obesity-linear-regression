@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📊 Obezite Veri Seti Üzerinde Lineer Regresyon
+#  Obezite Veri Seti Üzerinde Lineer Regresyon
 
 **BMI tahmini: basit, çoklu ve log dönüşümlü lineer regresyon. Normal denklemle sıfırdan çözüm ve sklearn karşılaştırması.**
 
@@ -21,7 +21,7 @@
 
 ---
 
-## 📑 İçindekiler
+##  İçindekiler
 
 1. [Özet](#-1-özet)
 2. [İş Akışı](#-2-iş-akışı)
@@ -52,7 +52,7 @@
 
 ---
 
-## 🔄 2. İş Akışı
+##  2. İş Akışı
 
 ```mermaid
 flowchart LR
@@ -70,7 +70,7 @@ flowchart LR
 
 ---
 
-## 🗂️ 3. Veri Seti
+##  3. Veri Seti
 
 **Boyut:** 1000 satır × 7 sütun  ·  **Eksik değer:** yok ✅
 
@@ -172,7 +172,7 @@ Bunlara ek olarak **5 katlı çapraz doğrulama** (K-Fold, karıştırmalı) yap
 
 ---
 
-## 🧮 5. Normal Denklem ile Çözüm (Adım Adım)
+## 5. Normal Denklem ile Çözüm (Adım Adım)
 
 > [!TIP]
 > Normal denklem, lineer regresyonun **kapalı form** çözümüdür. Gradyan inişi gibi iteratif bir yönteme gerek kalmadan, katsayılar tek bir matris işlemiyle bulunur.
@@ -296,8 +296,8 @@ $$\text{BMI} = \frac{\text{Weight}}{(\text{Height}/100)^2} \quad\Longrightarrow\
 
 | | β₀ | log(Weight) | log(Height) |
 |:--|:-:|:-:|:-:|
-| 🤖 Modelin bulduğu | 9.2103 | 1.0000 | −2.0000 |
-| 📐 Teorik değer | 9.2103 | 1.0000 | −2.0000 |
+| Modelin bulduğu | 9.2103 | 1.0000 | −2.0000 |
+| Teorik değer | 9.2103 | 1.0000 | −2.0000 |
 
 Test R² = **1.0000**. Model formülü birebir geri keşfediyor.
 
@@ -309,7 +309,7 @@ Test R² = **1.0000**. Model formülü birebir geri keşfediyor.
 
 ---
 
-## 💬 7. Tartışma
+##  7. Tartışma
 
 | | Bulgu | Açıklama |
 |:-:|:--|:--|
@@ -323,7 +323,7 @@ Test R² = **1.0000**. Model formülü birebir geri keşfediyor.
 
 ---
 
-## 🔭 8. Sınırlılıklar ve Sonraki Adımlar
+##  8. Sınırlılıklar ve Sonraki Adımlar
 
 - [ ] **Hedef sızıntısı (target leakage):** BMI, Weight ve Height'tan türetildiği için girdilerle hedef arasında tanımsal bir bağ var.
 - [ ] **Sınıflandırma:** BMI'yı girdilerden çıkarıp `ObesityCategory` için **lojistik regresyon** veya karar ağacı
@@ -332,7 +332,7 @@ Test R² = **1.0000**. Model formülü birebir geri keşfediyor.
 
 ---
 
-## 🚀 9. Çalıştırma
+##  9. Çalıştırma
 
 ```bash
 pip install pandas numpy scikit-learn matplotlib
@@ -342,7 +342,7 @@ python obezite_lineer_regresyon.py
 Script konsola tüm ara sonuçları yazdırır ([`cikti.txt`](cikti.txt)) ve 7 grafiği `grafikler/` klasörüne kaydeder.
 
 <details>
-<summary><b>🖥️ Örnek konsol çıktısı (tıkla)</b></summary>
+<summary><b> Örnek konsol çıktısı (tıkla)</b></summary>
 
 ```text
 ======================================================================
@@ -365,14 +365,14 @@ Düzeltilmiş R² (test): 0.9810
 
 ---
 
-## 📁 10. Proje Yapısı
+##  10. Proje Yapısı
 
 ```
 obesity-linear-regression/
-├── 🐍 obezite_lineer_regresyon.py   # Tüm analiz: EDA, 3 model, normal denklem, grafikler
-├── 📄 obesity_data.csv              # Veri seti (1000 × 7)
-├── 📝 cikti.txt                     # Scriptin konsol çıktısı
-├── 📂 grafikler/
+├──  obezite_lineer_regresyon.py   # Tüm analiz: EDA, 3 model, normal denklem, grafikler
+├──  obesity_data.csv              # Veri seti (1000 × 7)
+├──  cikti.txt                     # Scriptin konsol çıktısı
+├──  grafikler/
 │   ├── 01_korelasyon.png            # Korelasyon matrisi
 │   ├── 02_basit_regresyon.png       # Model 1: BMI ~ Weight
 │   ├── 03_coklu_regresyon.png       # Model 2: gerçek vs tahmin + artıklar
@@ -380,13 +380,12 @@ obesity-linear-regression/
 │   ├── 05_katsayilar.png            # Standartlaştırılmış katsayılar
 │   ├── 06_model_karsilastirma.png   # Üç modelin tahminleri yan yana
 │   └── 07_metrikler.png             # R² ve RMSE karşılaştırması
-└── 📘 README.md
+└──  README.md
 ```
 
 ---
 
 <div align="center">
 
-**Hazırlayan:** Leyla İkra Başer
 
 </div>
