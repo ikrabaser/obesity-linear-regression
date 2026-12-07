@@ -36,13 +36,13 @@
 
 ---
 
-## 📝 1. Özet
+##  1. Özet
 
 | Model | Denklem | Test R² | MAE | RMSE |
 |:--|:--|:-:|:-:|:-:|
-| 🔹 **1. Basit regresyon** | `BMI ~ Weight` | 0.7350 | 2.356 | 3.137 |
-| 🔷 **2. Çoklu regresyon** | `BMI ~ Age + Gender + Height + Weight + PAL` | **0.9815** | 0.510 | 0.829 |
-| 💎 **3. Log dönüşümlü** | `log(BMI) ~ log(Weight) + log(Height)` | **1.0000** | 0.000 | 0.000 |
+|  **1. Basit regresyon** | `BMI ~ Weight` | 0.7350 | 2.356 | 3.137 |
+| **2. Çoklu regresyon** | `BMI ~ Age + Gender + Height + Weight + PAL` | **0.9815** | 0.510 | 0.829 |
+| **3. Log dönüşümlü** | `log(BMI) ~ log(Weight) + log(Height)` | **1.0000** | 0.000 | 0.000 |
 
 > [!NOTE]
 > **Öne çıkan bulgular**
@@ -65,14 +65,14 @@ flowchart LR
     D2 --> E2[Normal denklem<br/>β = XᵀX⁻¹Xᵀy]
     E1 <-. karşılaştır .-> E2
     D1 & E1 & D3 --> F[Metrikler<br/>R², MAE, RMSE, CV]
-    F --> G[📈 Grafikler + 📄 Rapor]
+    F --> G[ Grafikler +  Rapor]
 ```
 
 ---
 
 ##  3. Veri Seti
 
-**Boyut:** 1000 satır × 7 sütun  ·  **Eksik değer:** yok ✅
+**Boyut:** 1000 satır × 7 sütun  ·  **Eksik değer:** yok 
 
 | Sütun | Tür | Açıklama |
 |:--|:--|:--|
@@ -80,7 +80,7 @@ flowchart LR
 | `Gender` | Kategorik | `Male` / `Female`. Modelde `Gender_Male` = 1/0 olarak kodlandı |
 | `Height` | Sayısal | Boy (cm) |
 | `Weight` | Sayısal | Kilo (kg) |
-| `BMI` | Sayısal | Vücut Kitle İndeksi. 🎯 **Hedef değişken** |
+| `BMI` | Sayısal | Vücut Kitle İndeksi.  **Hedef değişken** |
 | `PhysicalActivityLevel` | Sıralı (1–4) | Fiziksel aktivite seviyesi |
 | `ObesityCategory` | Kategorik | Underweight / Normal weight / Overweight / Obese |
 
@@ -89,7 +89,7 @@ flowchart LR
 </p>
 
 <details>
-<summary><b>📋 Tanımlayıcı istatistikler (tıkla)</b></summary>
+<summary><b> Tanımlayıcı istatistikler (tıkla)</b></summary>
 
 <br>
 
@@ -121,11 +121,11 @@ flowchart LR
 
 | Değişken | r |
 |:--|:-:|
-| Weight | 🟥 **+0.861** |
+| Weight |  **+0.861** |
 | PhysicalActivityLevel | +0.038 |
 | Gender_Male | −0.035 |
 | Age | −0.060 |
-| Height | 🟦 **−0.477** |
+| Height |  **−0.477** |
 
 Girdi değişkenleri birbiriyle neredeyse ilişkisiz (\|r\| < 0.1). Bu yüzden **çoklu doğrusal bağlantı (multicollinearity) sorunu yok.**
 
@@ -135,7 +135,7 @@ Girdi değişkenleri birbiriyle neredeyse ilişkisiz (\|r\| < 0.1). Bu yüzden *
 
 ---
 
-## ⚙️ 4. Yöntem
+##  4. Yöntem
 
 ### 4.1 Ön işleme
 - `Gender` sütunu ikili değişkene çevrildi: `Gender_Male = 1` (erkek), `0` (kadın).
@@ -206,12 +206,12 @@ Kodda `np.linalg.inv` yerine sayısal olarak daha kararlı olan `np.linalg.solve
 
 | Katsayı | Normal denklem | sklearn | |
 |:--|--:|--:|:-:|
-| β₀ (kesişim) | 50.000215 | 50.000215 | ✅ |
-| Age | 0.000736 | 0.000736 | ✅ |
-| Gender_Male | 0.046310 | 0.046310 | ✅ |
-| Height | −0.293136 | −0.293136 | ✅ |
-| Weight | 0.347998 | 0.347998 | ✅ |
-| PhysicalActivityLevel | −0.039055 | −0.039055 | ✅ |
+| β₀ (kesişim) | 50.000215 | 50.000215 | |
+| Age | 0.000736 | 0.000736 |  |
+| Gender_Male | 0.046310 | 0.046310 |  |
+| Height | −0.293136 | −0.293136 | |
+| Weight | 0.347998 | 0.347998 |  |
+| PhysicalActivityLevel | −0.039055 | −0.039055 |  |
 
 En büyük fark: **3.61 × 10⁻¹²**. İki yöntem aynı sonucu veriyor.
 
@@ -230,7 +230,7 @@ $$
 
 ---
 
-## 📈 6. Sonuçlar
+##  6. Sonuçlar
 
 ### 6.1 Model 1: Basit regresyon
 
@@ -313,10 +313,10 @@ Test R² = **1.0000**. Model formülü birebir geri keşfediyor.
 
 | | Bulgu | Açıklama |
 |:-:|:--|:--|
-| 1️⃣ | **Kilo ve boy belirleyici** | Korelasyon tablosu ve standartlaştırılmış katsayılar aynı sonuca işaret ediyor. Diğer üç değişkenin BMI'ya anlamlı bir katkısı yok. |
-| 2️⃣ | **Artıklarda U şekli var** | BMI kiloyla doğrusal ama boyun karesiyle **ters orantılı**. Düz bir yüzey bu eğriliği tam yakalayamıyor. |
-| 3️⃣ | **Log dönüşümü problemi çözüyor** | Çarpımsal ilişki logaritmayla toplamsal hale geliyor. Bu sayede lineer regresyon formülü tam olarak buluyor. |
-| 4️⃣ | **Yüksek R² yanıltıcı olabilir** | BMI doğrudan kilo ve boydan hesaplandığı için bu bir *tahmin* probleminden çok *formül keşfi* problemi. |
+|  | **Kilo ve boy belirleyici** | Korelasyon tablosu ve standartlaştırılmış katsayılar aynı sonuca işaret ediyor. Diğer üç değişkenin BMI'ya anlamlı bir katkısı yok. |
+|  | **Artıklarda U şekli var** | BMI kiloyla doğrusal ama boyun karesiyle **ters orantılı**. Düz bir yüzey bu eğriliği tam yakalayamıyor. |
+|  | **Log dönüşümü problemi çözüyor** | Çarpımsal ilişki logaritmayla toplamsal hale geliyor. Bu sayede lineer regresyon formülü tam olarak buluyor. |
+|  | **Yüksek R² yanıltıcı olabilir** | BMI doğrudan kilo ve boydan hesaplandığı için bu bir *tahmin* probleminden çok *formül keşfi* problemi. |
 
 > [!IMPORTANT]
 > %98'lik R² modelin "iyi" olduğunu değil, hedefin girdilerden **türetildiğini** gösteriyor. Gerçek bir tahmin problemi için aşağıdaki sonraki adımlara bakılabilir.
