@@ -1,0 +1,99 @@
+
+======================================================================
+1. VERİ SETİ
+======================================================================
+Boyut: 1000 satır, 7 sütun
+Eksik değer: 0
+
+İlk 5 satır:
+   Age  Gender      Height     Weight        BMI  PhysicalActivityLevel ObesityCategory
+0   56    Male  173.575262  71.982051  23.891783                      4   Normal weight
+1   69    Male  164.127306  89.959256  33.395209                      2           Obese
+2   46  Female  168.072202  72.930629  25.817737                      4      Overweight
+3   32    Male  168.459633  84.886912  29.912247                      3      Overweight
+4   60    Male  183.568568  69.038945  20.487903                      3   Normal weight
+
+Sayısal özet:
+           Age   Height   Weight      BMI  PhysicalActivityLevel
+count  1000.00  1000.00  1000.00  1000.00                1000.00
+mean     49.86   170.05    71.21    24.89                   2.53
+std      18.11    10.31    15.51     6.19                   1.12
+min      18.00   136.12    26.07     8.47                   1.00
+25%      35.00   163.51    61.13    20.92                   2.00
+50%      50.00   169.80    71.93    24.70                   3.00
+75%      66.00   177.35    81.13    28.73                   4.00
+max      79.00   201.42   118.91    50.79                   4.00
+
+Obezite kategorileri:
+ObesityCategory
+Normal weight    371
+Overweight       295
+Obese            191
+Underweight      143
+
+BMI ile korelasyonlar:
+Weight                   0.861
+PhysicalActivityLevel    0.038
+Gender_Male             -0.035
+Age                     -0.060
+Height                  -0.477
+
+======================================================================
+2. EĞİTİM / TEST AYRIMI
+======================================================================
+Eğitim: 800 örnek | Test: 200 örnek
+
+======================================================================
+3. MODEL 1 – BASİT LİNEER REGRESYON (BMI ~ Weight)
+======================================================================
+Denklem: BMI = 0.2556 + 0.3459 × Weight
+Test                         R² = 0.7350 | MAE = 2.356 | RMSE = 3.137
+
+======================================================================
+4. MODEL 2 – ÇOKLU LİNEER REGRESYON (sklearn)
+======================================================================
+Kesişim (β0): 50.0002
+              Özellik  Katsayı (β)  Standart β
+                  Age       0.0007      0.0133
+          Gender_Male       0.0463      0.0231
+               Height      -0.2931     -3.0418
+               Weight       0.3480      5.3898
+PhysicalActivityLevel      -0.0391     -0.0434
+Eğitim                       R² = 0.9835 | MAE = 0.501 | RMSE = 0.799
+Test                         R² = 0.9815 | MAE = 0.510 | RMSE = 0.829
+Düzeltilmiş R² (test): 0.9810
+5-katlı CV R²: [0.9815 0.9804 0.9773 0.9861 0.9887] → ortalama 0.9828 ± 0.0041
+
+======================================================================
+5. NORMAL DENKLEM İLE SIFIRDAN ÇÖZÜM
+======================================================================
+β vektörü (normal denklem) ve sklearn karşılaştırması:
+  β0 (kesişim)                50.000215   sklearn:    50.000215
+  Age                          0.000736   sklearn:     0.000736
+  Gender_Male                  0.046310   sklearn:     0.046310
+  Height                      -0.293136   sklearn:    -0.293136
+  Weight                       0.347998   sklearn:     0.347998
+  PhysicalActivityLevel       -0.039055   sklearn:    -0.039055
+En büyük fark: 3.61e-12
+Test (normal denklem)        R² = 0.9815 | MAE = 0.510 | RMSE = 0.829
+
+Örnek tahmin (test setinin ilk satırı):
+  BMI = 50.0002 + (0.0007 × 42.00) + (0.0463 × 1.00) + (-0.2931 × 196.29) + (0.3480 × 97.64) + (-0.0391 × 2.00)
+      = 26.4367   (gerçek BMI: 25.3402)
+
+======================================================================
+6. MODEL 3 – LOG DÖNÜŞÜMLÜ REGRESYON
+======================================================================
+Denklem: log(BMI) = 9.2103 + 1.0000·log(Weight) + (-2.0000)·log(Height)
+Teorik:  log(BMI) = 9.2103 + 1.0000·log(Weight) + (-2.0000)·log(Height)
+Test                         R² = 1.0000 | MAE = 0.000 | RMSE = 0.000
+
+======================================================================
+7. ÖZET (test seti)
+======================================================================
+                              R2     MAE    RMSE
+Model 1: BMI ~ Weight     0.7350  2.3559  3.1368
+Model 2: Çoklu regresyon  0.9815  0.5099  0.8291
+Model 3: Log dönüşümlü    1.0000  0.0000  0.0000
+
+Grafikler kaydedildi: /home/claude/obezite/grafikler
